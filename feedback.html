@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263a31">
+  <meta name="description" content="Share feedback about your Nostalgia Coach journey.">
+  <title>Feedback | Nostalgia Coach</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23d9a441'/%3E%3Ctext x='50' y='69' text-anchor='middle' font-size='62' font-family='Georgia' fill='%23263a31'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="topline">Nostalgia Coach &nbsp;·&nbsp; Travel in comfort</div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Nostalgia Coach home"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name">NOSTALGIA<small>COACH</small></span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">☰</button>
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="buses.html">Our Buses</a><a href="routes.html">Routes</a><a href="feedback.html" aria-current="page">Feedback</a><a class="nav-order" href="bookings.html">Book Now</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero"><div class="wrap"><p class="eyebrow">Your voice matters</p><h1>Share Your Feedback</h1><p>Tell us about your journey. Your message will open in WhatsApp for you to review and send.</p></div></section>
+    <section class="content">
+      <form class="form-card" id="feedbackForm">
+        <h2>How was your trip?</h2>
+        <p class="form-intro">We appreciate your feedback and will follow up through WhatsApp.</p>
+        <div class="form-grid">
+          <label class="full">Your name<input name="name" autocomplete="name" required></label>
+          <label class="full">Rating
+            <select name="rating" required><option>5 - Excellent</option><option>4 - Very good</option><option>3 - Good</option><option>2 - Fair</option><option>1 - Poor</option></select>
+          </label>
+          <label class="full">Your feedback<textarea name="feedback" placeholder="How was your journey?" required></textarea></label>
+        </div>
+        <button class="button button-dark" type="submit">Continue to WhatsApp</button>
+        <p id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name">NOSTALGIA<small>COACH</small></span></a>
+    <nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="buses.html">Our Buses</a><a href="routes.html">Routes</a><a href="bookings.html">Book Now</a><a href="tel:+254790104107">0790 104 107</a></nav>
+    <p>© 2026 Nostalgia Coach</p>
+  </div></footer>
+  <script src="site.js"></script>
+  <script>
+    document.getElementById("feedbackForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const message = [
+        "Hello Nostalgia Coach, I'd like to share feedback about my trip.",
+        `Name: ${data.get("name")}`,
+        `Rating: ${data.get("rating")}`,
+        `Feedback: ${data.get("feedback")}`
+      ].join("\n");
+      document.getElementById("formStatus").textContent = "WhatsApp will open with your feedback. Please review and send it there.";
+      window.open(`https://wa.me/254790104107?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
